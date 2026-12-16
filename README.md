@@ -6,6 +6,16 @@ many agents are needed, compare that with the roster and correct the plan during
 It reads two raw exports (phone system and roster), cleans them (ETL), stores them in SQLite, and shows the
 results in a Streamlit web app. A small MCP server lets an AI assistant ask the same questions through tools.
 
+## Why I built this and how
+
+I wanted to understand how a call volume forecast turns into a staffing need, and what a wrong plan costs in agent hours.
+
+- **My questions:** How accurate is a simple forecast? How many agents are needed per interval? Where does the roster have gaps or surplus?
+- **My decisions:** I chose simple forecasting methods that can be explained (last-weeks median, weekly profile), the Erlang C method for staffing, an intraday check for unexpected call spikes, and an MCP server for AI-assisted questions.
+- **Tools:** I built this with an AI coding assistant. I specified the method and the checks, reviewed the code, and tested it. I read the results against what I expected.
+- **Data:** the data is generated example data, not from a real contact center.
+
+
 ![Overview](screenshots/overview.png)
 
 ![Staffing plan](screenshots/staffing_plan.png)
